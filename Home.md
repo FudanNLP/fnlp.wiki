@@ -1,4 +1,4 @@
-FNLP入门教程
+FNLP入门教程 （by [h4x3rotab](https://github.com/h4x3rotab)）
 
 目录
 
