@@ -31,9 +31,9 @@ FNLP是一个开源项目，其代码托管在Github.com之上。有多种方法
 
 请[Release](https://github.com/xpqiu/fnlp/releases)页面下载相应的模型文件。将模型文件放在models目录。
 
-* *  seg.m 分词模型
-* *  pos.m 词性标注模型
-* *  dep.m 依存句法分析模型
+    * seg.m 分词模型
+    * pos.m 词性标注模型
+    * dep.m 依存句法分析模型
 
 下载后得到文件结构应与FNLP Github页面中呈现的一致，确认无误后即可开始编译运行。
 
