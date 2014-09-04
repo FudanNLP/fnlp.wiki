@@ -72,7 +72,7 @@ Maven是一款先进的Java项目管理工具，用于项目的管理与编译�
 ```
 
 通过这种方法，会编译四个Jar包：`fnlp-core`、`fnlp-dev`、`fnlp-train`、`fnlp-app`、`fnlp-demo`。它们分别位于源码目录中，各自对应目录中的"target"目录之中，例如`fnlp-core`的软件包位于：
-	fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar
+	fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar
 
 如果遇到错误“软件包 org.junit 不存在”，则可修改源码目录下的“pom.xml”文件。找到包含“junit”的依赖设置：
 	<dependency>
@@ -96,7 +96,7 @@ FNLP提供了命令行下的调用方法，这也是测试是否正确编译最�
 
 * 中文分词
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.CWSTagger -s models/seg.m "自然语言是人类交流和思维的主要工具，是人类智慧的结晶。"
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.CWSTagger -s models/seg.m "自然语言是人类交流和思维的主要工具，是人类智慧的结晶。"
 
 执行结果如下：
 
@@ -112,14 +112,14 @@ FNLP提供了命令行下的调用方法，这也是测试是否正确编译最�
 
 * 中文词性标注
 
-	java  -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.POSTagger -s models/seg.m models/pos.m "周杰伦出生于台湾，生日为79年1月18日，他曾经的绯闻女友是蔡依林。"
+	java  -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.POSTagger -s models/seg.m models/pos.m "周杰伦出生于台湾，生日为79年1月18日，他曾经的绯闻女友是蔡依林。"
 
 执行结果如下：
 	周杰伦/人名 出生/动词 于/介词 台湾/地名 ，/标点 生日/名词 为/介词 79年/时间短语 1月/时间短语 18日/时间短语 ，/标点 他/人称代词 曾经/副词 的/结构助词 绯闻/名词 女友/名词 是/动词 蔡依林/人名 。/标点
 
 * 实体名识别
 
-	java  -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.NERTagger -s models/seg.m models/pos.m "詹姆斯·默多克和丽贝卡·布鲁克斯 鲁珀特·默多克旗下的美国小报《纽约邮报》的职员被公司律师告知，保存任何也许与电话窃听及贿赂有关的文件。"
+	java  -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.NERTagger -s models/seg.m models/pos.m "詹姆斯·默多克和丽贝卡·布鲁克斯 鲁珀特·默多克旗下的美国小报《纽约邮报》的职员被公司律师告知，保存任何也许与电话窃听及贿赂有关的文件。"
 
 执行结果如下：
 	{詹姆斯·默多克=人名, 鲁珀特·默多克旗=人名, 丽贝卡·布鲁克斯=人名, 纽约=地名, 美国=地名}
@@ -138,7 +138,7 @@ Eclipse是老牌的Java IDE，在项目中引用FNLP非常简单（以JUNO 4.2�
 
 在IDE左侧的`Package Explorer`中选择项目名称，右击，在菜单中选择`Build Path`，`Add External Archives...`，则会弹出文件选择对话框，依次查找并添加下列文件：
 
-* fnlp-core-2.0.0-SNAPSHOT.jar
+* fnlp-core-2.0-SNAPSHOT.jar
 * trove4j-3.0.3.jar
 * commons-cli-1.2.jar
 
@@ -178,7 +178,7 @@ Intellij IDEA是近几年流行起来的IDE，引用FNLP库也十分简单（以
 
 对于单个模块的应用程序，建议在IDE左侧`Project`视图的项目目录中添加“libs”目录，查找并向此目录中复制如下Jar文件：
 
-* fnlp-core-2.0.0-SNAPSHOT.jar
+* fnlp-core-2.0-SNAPSHOT.jar
 * trove4j-3.0.3.jar
 * commons-cli-1.2.jar
 
@@ -310,10 +310,10 @@ FNLP的模型文件包含中文词典、已训练的分词器、POS标注器等�
 
 其次，需要准备编译好的FNLP程序包。FNLP的编译过程可以参考本教程“快速入门”章节。编译后在源码目录中可以得到多个Jar程序包，接下来需要使用的命令行工具就包含在这些程序包之中。确保源码目录下包含如下文件：
 
-	./fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar
-	./fnlp-app/target/fnlp-app-2.0.0-SNAPSHOT.jar
-	./fnlp-demo/target/fnlp-demo-2.0.0-SNAPSHOT.jar
-	./fnlp-train/target/fnlp-train-2.0.0-SNAPSHOT.jar
+	./fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar
+	./fnlp-app/target/fnlp-app-2.0-SNAPSHOT.jar
+	./fnlp-demo/target/fnlp-demo-2.0-SNAPSHOT.jar
+	./fnlp-train/target/fnlp-train-2.0-SNAPSHOT.jar
 
 * 准备第三方工具包
 
@@ -328,7 +328,7 @@ FNLP依赖了Trove与Commons-cli两个第三方工具包，需要在调用时指
 
 完成一切准备后就可以开始调用FNLP的命令行工具了。进入命令行，定位到FNLP源码目录，然后执行`java`命令，格式如下：
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" <类名称> [参数表]
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" <类名称> [参数表]
 
 其中第一个参数“-Xmx1024m”表示设置最大内存占用为1024MB，当出现内存不足异常时，可以尝试增加最大内存量。
 
@@ -338,7 +338,7 @@ FNLP依赖了Trove与Commons-cli两个第三方工具包，需要在调用时指
 
 例如，为了调用中文分词器`org.fnlp.nlp.cn.tag.CWSTagger`，显示分词器的命令行参数说明，可以执行命令：
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.CWSTagger -h
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.CWSTagger -h
 
 可以得到如下结果：
 
@@ -350,7 +350,7 @@ FNLP依赖了Trove与Commons-cli两个第三方工具包，需要在调用时指
 	-h   Print help for this application
 	-s   segment string
 
-值得注意的是，截止目前版本（FNLP 2.0.0），虽然FNLP的包名前缀已经由`edu.fudan`迁移至了`org.fnlp`，但命令行工具的帮助说明中仍有部分包名保留着旧的`edu.fudan`前缀。这将在后续版本中逐一改进。
+值得注意的是，截止目前版本（FNLP 2.0），虽然FNLP的包名前缀已经由`edu.fudan`迁移至了`org.fnlp`，但命令行工具的帮助说明中仍有部分包名保留着旧的`edu.fudan`前缀。这将在后续版本中逐一改进。
 
 使用命令行时，调用`java`命令的虚拟机参数较长。可以考虑通过脚本简化调用命令的长度，不过限于篇幅，本章节中对此不再展开。
 
@@ -366,7 +366,7 @@ FNLP依赖了Trove与Commons-cli两个第三方工具包，需要在调用时指
 
 以下命令可以对“input.txt”进行分词，并输出到“output.txt”中：
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.CWSTagger -f models/seg.m input.txt output.txt
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.CWSTagger -f models/seg.m input.txt output.txt
 
 2. `-s <分词模型文件> <输入字符串>`
 
@@ -374,7 +374,7 @@ FNLP依赖了Trove与Commons-cli两个第三方工具包，需要在调用时指
 
 以下命令实现分词功能：
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.CWSTagger -s models/seg.m "世界你好。"
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.CWSTagger -s models/seg.m "世界你好。"
 
 # 2.3 词性标注
 
@@ -388,7 +388,7 @@ FNLP依赖了Trove与Commons-cli两个第三方工具包，需要在调用时指
 
 以下命令对“input.txt”进行分词与词性标注，并把结果保存至“output.txt”：
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.POSTagger -f models/seg.m models/pos.m input.txt output.txt
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.POSTagger -f models/seg.m models/pos.m input.txt output.txt
 
 2. `org.fnlp.nlp.cn.tag.POSTagger -s <分词模型文件> <词性标注模型文件> <输入字符串>`
 
@@ -396,7 +396,7 @@ FNLP依赖了Trove与Commons-cli两个第三方工具包，需要在调用时指
 
 以下命令实现词性标注功能：
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.POSTagger -s models/seg.m models/pos.m "世界你好。"
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.POSTagger -s models/seg.m models/pos.m "世界你好。"
 
 # 2.4 实体名识别
 
@@ -410,13 +410,13 @@ FNLP依赖了Trove与Commons-cli两个第三方工具包，需要在调用时指
 
 以下命令对“input.txt”进行处理，识别出实体名，并保存至“output.txt”：
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.NERTagger -f models/seg.m models/pos.m input.txt output.txt
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.NERTagger -f models/seg.m models/pos.m input.txt output.txt
 
 2. `org.fnlp.nlp.cn.tag.NERTagger -s <分词模型文件> <词性标注模型文件> <输入字符串>`
 
 与用法1类似，但在参数中指定输入字符串，并在控制台中输出识别到的实体结果。分词模型文件与词性标注模型文件与用法1中相同。
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.NERTagger -s models/seg.m models/pos.m "史蒂夫·乔布斯（1955-2011），发明家、企业家、美国苹果公司联合创办人、前行政总裁。"
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.NERTagger -s models/seg.m models/pos.m "史蒂夫·乔布斯（1955-2011），发明家、企业家、美国苹果公司联合创办人、前行政总裁。"
 
 # 2.5 句法分析
 
@@ -445,7 +445,7 @@ FNLP依赖了Trove与Commons-cli两个第三方工具包，需要在调用时指
 
 以下命令将使用模板文件“seg.template”与数据集“train.seg”训练中文分词器，并把得到的模型保存至“seg.gz”中：
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.train.tag.CWSTrain seg.template train.seg seg.gz
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.train.tag.CWSTrain seg.template train.seg seg.gz
 
 
 # 2.6.2 词性标注器训练
@@ -467,7 +467,7 @@ FNLP依赖了Trove与Commons-cli两个第三方工具包，需要在调用时指
 
 以下命令将使用模板文件“pos.template”与数据集“train.pos”训练中文分词器，并把得到的模型保存至“pos.gz”中：
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.train.tag.POSTrain pos.template train.pos pos.gz
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.train.tag.POSTrain pos.template train.pos pos.gz
 
 # 2.6.3 句法分析器训练
 
@@ -490,7 +490,7 @@ FNLP依赖了Trove与Commons-cli两个第三方工具包，需要在调用时指
 
 以下命令将使用“curpos”目录下的数据集训练句法分析器，并把得到的模型保存至“dep.gz”文件中：
 
-	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.parser.dep.train.JointParserTrainer curpos dep.gz
+	java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.parser.dep.train.JointParserTrainer curpos dep.gz
 
 
 [2.1]: http://trove.starlight-systems.com/ "Trove官方网站"
