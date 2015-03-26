@@ -259,7 +259,7 @@ Intellij IDEA是近几年流行起来的IDE，引用FNLP库也十分简单（以
 FNLP提供了一系列中文处理工具，其中中文分词、词性标注、实体名识别等基础功能已经封装在工厂类`CNFactory`之中。`CNFactory`位于`org.fnlp.nlp.cn`包之中，经过初始化后就可以使用其提供的全部功能：
 
 ```java
-import org.fnlp.nlp.cn. CNFactory;
+import org.fnlp.nlp.cn.CNFactory;
 	
 CNFactory factory = CNFactory.getInstance("models");
 ```
