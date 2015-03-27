@@ -134,7 +134,7 @@ FNLP提供了命令行下的调用方法，这也是测试是否正确编译最�
 
 * 中文分词
 
-		java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.CWSTagger -s models/seg.m "自然语言是人类交流和思维的主要工具，是人类智慧的结晶。"
+		java -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.1-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.CWSTagger -s models/seg.m "自然语言是人类交流和思维的主要工具，是人类智慧的结晶。"
 
 	执行结果如下：
 
@@ -153,7 +153,7 @@ FNLP提供了命令行下的调用方法，这也是测试是否正确编译最�
 
 * 中文词性标注
 
-		java  -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.POSTagger -s models/seg.m models/pos.m "周杰伦出生于台湾，生日为79年1月18日，他曾经的绯闻女友是蔡依林。"
+		java  -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.1-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.POSTagger -s models/seg.m models/pos.m "周杰伦出生于台湾，生日为79年1月18日，他曾经的绯闻女友是蔡依林。"
 
 	执行结果如下：
 
@@ -161,7 +161,7 @@ FNLP提供了命令行下的调用方法，这也是测试是否正确编译最�
 
 * 实体名识别
 
-		java  -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.0-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.NERTagger -s models/seg.m models/pos.m "詹姆斯·默多克和丽贝卡·布鲁克斯 鲁珀特·默多克旗下的美国小报《纽约邮报》的职员被公司律师告知，保存任何也许与电话窃听及贿赂有关的文件。"
+		java  -Xmx1024m -classpath "fnlp-core/target/fnlp-core-2.1-SNAPSHOT.jar:libs/trove4j-3.0.3.jar:libs/commons-cli-1.2.jar" org.fnlp.nlp.cn.tag.NERTagger -s models/seg.m models/pos.m "詹姆斯·默多克和丽贝卡·布鲁克斯 鲁珀特·默多克旗下的美国小报《纽约邮报》的职员被公司律师告知，保存任何也许与电话窃听及贿赂有关的文件。"
 
 	执行结果如下：
 
@@ -181,7 +181,7 @@ Eclipse是老牌的Java IDE，在项目中引用FNLP非常简单（以JUNO 4.2�
 
 	在IDE左侧的`Package Explorer`中选择项目名称，右击，在菜单中选择`Build Path`，`Add External Archives...`，则会弹出文件选择对话框，依次查找并添加下列文件：
 
-	* fnlp-core-2.0-SNAPSHOT.jar
+	* fnlp-core-2.1-SNAPSHOT.jar
 	* trove4j-3.0.3.jar
 	* commons-cli-1.2.jar
 
@@ -226,7 +226,7 @@ Intellij IDEA是近几年流行起来的IDE，引用FNLP库也十分简单（以
 
 	对于单个模块的应用程序，建议在IDE左侧`Project`视图的项目目录中添加“libs”目录，查找并向此目录中复制如下Jar文件：
 
-	* fnlp-core-2.0-SNAPSHOT.jar
+	* fnlp-core-2.1-SNAPSHOT.jar
 	* trove4j-3.0.3.jar
 	* commons-cli-1.2.jar
 
