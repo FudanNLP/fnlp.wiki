@@ -342,9 +342,9 @@ CNFactory factory = CNFactory.getInstance("models");
 
 快速入门这一章节简单的介绍了FNLP库的编译安装、命令行调用，以及使用FNLP库。相信在这一章的介绍后，读者已经对FNLP的使用有了初步的认识。除了本教程以外，还可以通过互联网上的许多资源来更深入地研究、学习FNLP，下面就列出了部分相关的资料。如果您愿意与大家分享学习FNLP的经验，欢迎联系我们，这个列表将会不停更新下去。
 
-* FNLP官方博客：[http://fnlp.org][1.7]
-* FNLP Github页面：[http://github.com/xpqiu/fnlp][1.2]
-* FNLP JavaDoc文档（版本待更新）：[http://fudannlp.googlecode.com/svn/FudanNLP-1.5-API/java-docs/index.html][1.8]
+* FNLP官方博客：[<http://fnlp.org>][1.7]
+* FNLP Github页面：[<http://github.com/xpqiu/fnlp>][1.2]
+* FNLP JavaDoc文档（版本待更新）：[<http://fudannlp.googlecode.com/svn/FudanNLP-1.5-API/java-docs/index.html>][1.8]
 * ...
 
 （仍在进一步整理中……）
