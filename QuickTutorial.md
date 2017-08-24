@@ -285,7 +285,7 @@ CNFactory factory = CNFactory.getInstance("models");
 		}
 	 	 System.out.println();
 	}
-```
+	```
 
 	编译运行，就可以得到分词结果：
 
@@ -309,7 +309,7 @@ CNFactory factory = CNFactory.getInstance("models");
 		System.out.println(result);
 		
 	}
-```
+	```
 
 	编译运行，可以得到标注结果：
 
@@ -332,7 +332,7 @@ CNFactory factory = CNFactory.getInstance("models");
 		System.out.println(result);
 
 	}
-```
+	```
 
 	编译运行，得到识别结果：
 
